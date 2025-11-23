@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Now</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="sun-icon">☀️</span> Weather Now
+            </div>
+            <div class="units-toggle">
+                <button id="unit-btn" onclick="toggleUnits()">⚙️ Units <span id="current-unit">°C</span></button>
+            </div>
+        </header>
+
+        <div class="hero-section">
+            <h1>How's the sky looking today?</h1>
+
+            <div class="search-box">
+                <label for="city-input" hidden>City</label>
+                <span class="search-icon">🔍</span>
+                <input type="text" id="city-input" placeholder="Search for a place..." value="Berlin">
+                <button onclick="searchWeather()">Search</button>
+            </div>
+        </div>
+
+        <main class="dashboard">
+
+            <div class="left-column">
+
+                <div class="main-weather-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 id="city-name">--</h2>
+                            <p id="date-today">--</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <img id="weather-icon" src="" alt="Météo" class="weather-img">
+                        <div class="temp-big" id="current-temp">--°</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p class="label">Feels Like</p>
+                        <h3 id="feels-like">--°</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p class="label">Humidity</p>
+                        <h3 id="humidity">--%</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p class="label">Wind</p>
+                        <h3 id="wind-speed">-- km/h</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p class="label">Precipitation</p>
+                        <h3 id="precipitation">-- mm</h3>
+                    </div>
+                </div>
+
+                <div class="daily-forecast-section">
+                    <h3>Daily forecast</h3>
+                    <div class="daily-grid" id="daily-container">
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="hourly-card">
+                    <div class="hourly-header">
+                        <h3>Hourly forecast</h3>
+                        <span class="badge">Today</span>
+                    </div>
+                    <div class="hourly-list" id="hourly-container">
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
